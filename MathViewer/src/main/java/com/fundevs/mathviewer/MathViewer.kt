@@ -5,6 +5,7 @@ import android.graphics.Color
 import android.util.AttributeSet
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import org.json.JSONObject
 
 class MathViewer : WebView {
 
@@ -47,32 +48,37 @@ class MathViewer : WebView {
 
     private fun updateFormula() {
         if (pageLoaded) {
-            loadUrl("javascript:setText(\"$$$formula$$\")")
+            // The formula may already come wrapped in $$...$$
+            val content = formula.trim().removeSurrounding("\$\$")
+            evaluateJavascript("setText(${JSONObject.quote("\$\$$content\$\$")})", null)
         }
     }
 
     private fun updateTextSize() {
         if (pageLoaded) {
-            loadUrl("javascript:setTextSize($textSize)")
+            evaluateJavascript("setTextSize($textSize)", null)
         }
     }
 
     private fun updateTextColor() {
         if (pageLoaded) {
-            loadUrl("javascript:setTextColor(\"$textColor\"  )")
+            evaluateJavascript("setTextColor(${JSONObject.quote(textColor)})", null)
         }
     }
 
     fun setFormula(formula: String) {
         this.formula = formula
+        updateFormula()
     }
 
     fun setTextSize(textSize: Int) {
         this.textSize = textSize
+        updateTextSize()
     }
 
     fun setTextColor(textColor: String) {
         this.textColor = textColor
+        updateTextColor()
     }
 
 }

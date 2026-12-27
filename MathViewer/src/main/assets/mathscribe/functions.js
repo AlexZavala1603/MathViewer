@@ -1,8 +1,7 @@
 function setText(text) {
-    $("#text").html(text);
-    var script = document.createElement('script');
-    script.src = 'jqmath-etc-0.4.6.min.js';
-    document.head.appendChild(script);
+    var p = document.getElementById("text");
+    p.textContent = text;
+    M.parseMath(p);
 }
 
 function setTextSize(fontSize) {
